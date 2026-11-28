@@ -14,7 +14,7 @@ Built using **Django**, **Machine Learning**, and a **clean interactive UI**, DI
 - 📊 **Interactive Dashboard** — Visualizes health metrics and prediction confidence  
 - 🧠 **AI-Powered Intelligence** — Uses CNN, SVM, and Ensemble models for accuracy  
 - 📱 **User-Friendly Interface** — Responsive, easy to navigate for all users  
-- ☁️ **Deployable Web App** — Fully configured for live hosting on any cloud platform  
+- ☁️ **Deployed on Microsoft Azure** — Django front end on App Service, ML models served from a container  
 
 ---
 
@@ -28,7 +28,41 @@ Built using **Django**, **Machine Learning**, and a **clean interactive UI**, DI
 | **Data Handling** | Pandas, NumPy |
 | **Visualization** | Matplotlib, Seaborn |
 | **Database** | SQLite / PostgreSQL |
-| **Deployment Ready** | Gunicorn, Nginx, Heroku / AWS |
+| **ML Service** | FastAPI (separate container) |
+| **Cloud / DevOps** | Azure App Service, Azure Container Registry, Azure Container Instances, Docker, GitHub Actions, Gunicorn |
+
+---
+
+## ☁️ Azure Deployment Architecture
+
+This repo is the **Azure-hosted version** of Dis-Easify. (The original version that runs locally is in [Dis-Easify-Local](https://github.com/Shazid08/Dis-Easify).) The app is split into two parts:
+
+```
+ Browser ──► Django web app (Azure App Service)
+                 │  POST /predict, /predict_image  (requests)
+                 ▼
+             ML service — FastAPI + scikit-learn/TensorFlow models
+             (Docker image in Azure Container Registry, run on Azure Container Instances)
+```
+
+| Piece | Where it lives in the repo |
+|---|---|
+| Django web app (forms, results, doctor suggestions) | `mini_project/`, `mini_app1/`, `templates/`, `static/` |
+| ML microservice with `/predict`, `/predict_image`, `/health`, `/models` endpoints | `ml_service.py` |
+| Container image for the ML service | `Dockerfile` |
+| CI/CD: deploy the web app to App Service | `.github/workflows/main_dis-easify.yml` |
+| CI/CD: build and push the ML image to ACR | `.github/workflows/docker-build.yml` |
+| Azure CLI commands used for setup | `commands_clouddeployment.txt` |
+
+**Configuration:** `DJANGO_SECRET_KEY` is read from an environment variable, and the ML service address is set by `ML_SERVICE_URL` in `mini_project/settings.py`. The GitHub Actions workflows need the `ACR_USERNAME` / `ACR_PASSWORD` secrets and the Azure login secrets.
+
+### Running locally
+```bash
+pip install -r requirements.txt
+uvicorn ml_service:app --port 8080          # start the ML service
+# point ML_SERVICE_URL in mini_project/settings.py to http://localhost:8080
+python manage.py runserver                   # start the web app
+```
 
 ---
 
