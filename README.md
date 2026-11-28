@@ -35,7 +35,7 @@ Built using **Django**, **Machine Learning**, and a **clean interactive UI**, DI
 
 ## ☁️ Azure Deployment Architecture
 
-This repo is the **Azure-hosted version** of Dis-Easify. (The original version that runs locally is in [Dis-Easify-Local](https://github.com/Shazid08/Dis-Easify).) The app is split into two parts:
+This repo is the **Azure-hosted version** of Dis-Easify. (The original version that runs locally is in [Dis-Easify-Local](https://github.com/Shazid08/Dis-Easify-Local).) The app is split into two parts:
 
 ```
  Browser ──► Django web app (Azure App Service)
