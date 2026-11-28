@@ -127,3 +127,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+.DS_Store
+._*
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.venv/
